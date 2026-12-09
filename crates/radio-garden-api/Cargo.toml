@@ -1,0 +1,30 @@
+[package]
+name = "radio-garden-api"
+version = "0.1.0"
+edition = "2024"
+description = "Typed client for the radio.garden API (unofficial OpenAPI)"
+license = "MIT"
+readme = "../../README.md"
+repository = "https://github.com/fireinrain/radio-garden"
+keywords = ["radio-garden", "api", "client", "radio"]
+categories = ["api-bindings", "multimedia::audio"]
+include = [
+    "src/**/*.rs",
+    "Cargo.toml",
+]
+
+[dependencies]
+reqwest = { version = "0.13", default-features = false, features = [
+    "json",
+    "rustls",
+    "gzip",
+    "brotli",
+    "deflate",
+    "charset",
+    "socks",
+    "system-proxy",
+] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+url = "2"
